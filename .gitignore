@@ -1,0 +1,22 @@
+# Godot editor cache
+.godot/
+
+# Unity build/editor caches
+Library/
+Temp/
+Obj/
+Logs/
+UserSettings/
+
+# Python caches & virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

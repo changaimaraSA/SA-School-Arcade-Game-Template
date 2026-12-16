@@ -1,0 +1,24 @@
+{
+  "title": "My School Arcade Game",
+  "engine": "pygame",
+  "entrypoint": "main.py",
+  "authors": [
+    {
+      "name": "Your Name",
+      "class_year": 2027,
+      "role": "Programming & Art"
+    }
+  ],
+  "genres": [
+    "Arcade",
+    "Action"
+  ],
+  "tags": [
+    "pixel-art",
+    "high-score",
+    "student-made"
+  ],
+  "players": "1",
+  "release": "2026-12-16",
+  "description": "Replace this description with a short pitch for your game!\nPress Escape or Start+Select to return to the arcade menu."
+}

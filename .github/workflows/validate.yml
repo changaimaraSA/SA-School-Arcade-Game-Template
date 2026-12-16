@@ -1,0 +1,33 @@
+name: Validate School Arcade Game
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    name: Arcade Repository Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run strict arcade validator
+        env:
+          # Optional: set VALIDATOR_URL as a repository/org variable on your school
+          # Git server (Gitea/Forgejo/GitHub) to always validate against the latest
+          # official validate_repo.py instead of the bundled copy.
+          VALIDATOR_URL: ${{ vars.VALIDATOR_URL }}
+        run: |
+          if [ -n "$VALIDATOR_URL" ]; then
+            echo "Fetching canonical validator from $VALIDATOR_URL ..."
+            curl -fsSL "$VALIDATOR_URL" -o /tmp/validate_repo.py
+            python3 /tmp/validate_repo.py --strict --no-color .
+          else
+            python3 ./validate_repo.py --strict --no-color .
+          fi
